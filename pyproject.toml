@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "facial-paralysis"
+version = "1.0.0"
+description = "Facial paralysis detection with hybrid MobileNetV3-Small + GCNN and Streamlit ResNet50 demo"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26.0",
+    "opencv-python-headless>=4.9.0",
+    "Pillow>=10.0.0",
+    "PyYAML>=6.0.1",
+    "scikit-learn>=1.4.0",
+    "scipy>=1.12.0",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.2.0,<2.10",
+    "torchvision>=0.17.0,<0.25",
+    "torch-geometric>=2.5.0",
+    "albumentations>=1.4.0",
+    "matplotlib>=3.8.0",
+    "seaborn>=0.13.0",
+    "pandas>=2.2.0",
+    "tqdm>=4.66.0",
+    "tensorboard>=2.16.0",
+]
+landmarks = [
+    "dlib>=19.24.0",
+]
+app = [
+    "streamlit>=1.40.0",
+    "tensorflow>=2.18.0",
+    "keras>=3.0.0",
+    "pandas>=2.2.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]
+ignore = ["E501"]

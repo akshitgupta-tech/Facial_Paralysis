@@ -1,0 +1,60 @@
+seed: 42
+
+paths:
+  data_dir: data/raw
+  landmarks_dir: data/landmarks
+  results: outputs/hybrid
+  dlib_predictor: weights/shape_predictor_68_face_landmarks.dat
+
+data:
+  img_size: 224
+  batch_size: 16
+  num_workers: 2
+  test_size: 0.10
+  val_size: 0.15
+  use_clahe: true
+  align_faces: true
+  detect_and_crop: false
+  graph_topology: anatomical  # anatomical | delaunay | knn
+  use_edge_attr: false
+
+model:
+  mobilenetv3:
+    feature_dim: 256
+    pretrained: true
+  attention:
+    use_spatial_attention: true
+    cross_modal_hidden_dim: 128
+    cross_modal_heads: 4
+    dropout: 0.1
+  gcn:
+    input_dim: 2
+    hidden_dim: 128
+    output_dim: 256
+    num_layers: 2
+    dropout: 0.3
+    use_edge_attr: false
+  ensemble:
+    classifier_hidden: 256
+    dropout: 0.3
+
+training:
+  epochs: 20
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  scheduler: cosine  # cosine | plateau
+  grad_clip: 1.0
+  mixed_precision: true
+  early_stopping_patience: 5
+  loss:
+    alpha: 1.0
+    beta: 0.1
+    base_loss: focal  # focal | bce
+    focal_alpha: 0.5
+    focal_gamma: 2.0
+    asymmetry_weight: 0.5
+
+cross_validation:
+  n_folds: 5
+  stratified: true
+  shuffle: true

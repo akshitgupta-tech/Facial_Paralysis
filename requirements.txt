@@ -1,7 +1,8 @@
+# Inference / Streamlit web app dependencies
 streamlit>=1.40.0
 tensorflow==2.21.0
 keras==3.12.1
-opencv-python-headless
-Pillow
-numpy
-pandas
+opencv-python-headless>=4.9.0
+Pillow>=10.0.0
+numpy>=1.26.0
+pandas>=2.2.0
