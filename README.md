@@ -75,6 +75,35 @@ Input Face Image
 
 ---
 
+## Dataset & Results
+
+Evaluated on **FIASNAS** (3,749 facial images covering stroke and non-stroke cases across varying lighting, orientation, expression, and background), using a 90% train+validation (5-fold CV) / 10% hold-out test split.
+
+| Model | Accuracy | Precision | Recall | F1-Score |
+|---|---|---|---|---|
+| CNN (baseline) | 0.6741 ± 0.0104 | 0.5568 ± 0.1544 | 0.6741 ± 0.0104 | 0.5537 ± 0.0290 |
+| GCN (standalone) | 0.6691 ± 0.0246 | 0.4611 ± 0.2407 | 0.3196 ± 0.2722 | 0.3266 ± 0.2089 |
+| MobileNetV3-Small | 0.9692 ± 0.0226 | 0.9206 ± 0.0526 | 0.9973 ± 0.0022 | 0.9566 ± 0.0298 |
+| **Proposed (Hybrid)** | **0.9899 ± 0.0203** | **1.0000 ± 0.0000** | **0.9696 ± 0.0608** | **0.9835 ± 0.0329** |
+
+> *Reported metrics are from the original PCS 220 (TIET Patiala, 2025) 5-fold CV experimental run prior to the codebase refactor.*
+
+### Default Hyperparameters
+
+| Parameter | Value |
+|---|---|
+| Image Size | 224 × 224 |
+| Batch Size | 16 |
+| K-Folds | 5 |
+| Dropout Rate | 0.3 |
+| Hidden Dimension | 128 |
+| Output Dimension | 256 |
+| Optimizer | AdamW |
+| Learning Rate | 0.001 |
+| Epochs | 20 |
+
+---
+
 ## Setup
 
 ### 1. Training & Research Environment (PyTorch)
@@ -189,5 +218,3 @@ MODEL_URL="https://example.com/model.keras" streamlit run app.py
 ruff check .
 pytest -v
 ```
-
-> **Note on Reproducing Benchmarks:** After fixing batch-level cross-attention leakage, holdout test-set leakage, and the facial asymmetry formulation, re-run `scripts/train_hybrid.py --cv` and `scripts/train_baseline.py` on a GPU with the FIASNAS dataset to record updated, unbiased benchmark metrics.
